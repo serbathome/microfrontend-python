@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMW MFE Shell</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo">&#9671;</span>
+      <span class="brand-name">BMW MFE Portal</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn active" id="btn-engines" onclick="navigate('/app1/', this)">
+        Engines
+      </button>
+      <button class="nav-btn" id="btn-batteries" onclick="navigate('/app2/', this)">
+        Batteries
+      </button>
+    </nav>
+  </header>
+
+  <main class="frame-container">
+    <iframe
+      id="mfe-frame"
+      src="/app1/"
+      title="Microfrontend Content"
+      frameborder="0"
+    ></iframe>
+  </main>
+
+  <script>
+    function navigate(url, btn) {
+      document.getElementById("mfe-frame").src = url;
+      document.querySelectorAll(".nav-btn").forEach(function (b) {
+        b.classList.remove("active");
+      });
+      btn.classList.add("active");
+    }
+  </script>
+</body>
+</html>

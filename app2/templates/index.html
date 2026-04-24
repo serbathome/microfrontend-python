@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMW Batteries</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", Arial, sans-serif; background: #f7f7f7; color: #1a1a1a; padding: 24px; }
+    h1 { font-size: 22px; margin-bottom: 4px; color: #00884a; }
+    .subtitle { font-size: 13px; color: #666; margin-bottom: 24px; }
+    .error { background: #fde8e8; border: 1px solid #e44; padding: 10px 16px; border-radius: 4px; margin-bottom: 16px; color: #c00; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+    thead { background: #1c3a2a; color: #fff; }
+    th { padding: 12px 14px; text-align: left; font-size: 13px; font-weight: 600; letter-spacing: 0.3px; }
+    td { padding: 11px 14px; font-size: 13px; border-bottom: 1px solid #eee; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f0fff6; }
+    .tag { display: inline-block; background: #e6f4ed; color: #006637; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+    a { color: #00884a; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>BMW High-Voltage Battery Catalog</h1>
+  <p class="subtitle">eDrive battery generations — specifications overview</p>
+
+  {% if error %}
+  <div class="error">{{ error }}</div>
+  {% endif %}
+
+  <table>
+    <thead>
+      <tr>
+        <th>Generation</th>
+        <th>Platform</th>
+        <th>Chemistry</th>
+        <th>Capacity (kWh)</th>
+        <th>Voltage</th>
+        <th>Range (km)</th>
+        <th>Detail</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for battery in batteries %}
+      <tr>
+        <td><span class="tag">{{ battery.name }}</span></td>
+        <td>{{ battery.platform }}</td>
+        <td>{{ battery.chemistry }}</td>
+        <td>{{ battery.capacity_kwh }}</td>
+        <td>{{ battery.voltage_v }} V</td>
+        <td>{{ battery.range_km }}</td>
+        <td><a href="battery/{{ battery.id }}">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

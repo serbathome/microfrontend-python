@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ engine.family }} — BMW Engine Detail</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", Arial, sans-serif; background: #f7f7f7; color: #1a1a1a; padding: 24px; }
+    .back { display: inline-block; margin-bottom: 20px; color: #0066cc; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .back:hover { text-decoration: underline; }
+    .card { background: #fff; border-radius: 8px; box-shadow: 0 1px 6px rgba(0,0,0,0.1); padding: 28px 32px; max-width: 560px; }
+    .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .badge { background: #0066cc; color: #fff; font-size: 22px; font-weight: 700; padding: 8px 16px; border-radius: 6px; }
+    h1 { font-size: 20px; color: #1a1a1a; }
+    h2 { font-size: 12px; color: #666; font-weight: 400; margin-top: 2px; }
+    dl { display: grid; grid-template-columns: 160px 1fr; row-gap: 12px; }
+    dt { font-size: 13px; color: #666; font-weight: 600; padding-top: 1px; }
+    dd { font-size: 13px; color: #1a1a1a; }
+    .tech-note { margin-top: 20px; padding: 12px 16px; background: #f0f6ff; border-left: 3px solid #0066cc; border-radius: 0 4px 4px 0; font-size: 12px; color: #444; }
+  </style>
+</head>
+<body>
+  <a class="back" href="../">&#8592; Back to Engine Catalog</a>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="badge">{{ engine.family }}</div>
+      <div>
+        <h1>{{ engine.type }}</h1>
+        <h2>{{ engine.displacement }}</h2>
+      </div>
+    </div>
+
+    <dl>
+      <dt>Power Output</dt>
+      <dd>{{ engine.power_hp }} hp</dd>
+
+      <dt>Max Torque</dt>
+      <dd>{{ engine.torque_nm }} Nm</dd>
+
+      <dt>Used In</dt>
+      <dd>{{ engine.used_in }}</dd>
+    </dl>
+
+    <div class="tech-note">
+      <strong>Technology:</strong> {{ engine.tech }}
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ battery.name }} — BMW Battery Detail</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", Arial, sans-serif; background: #f7f7f7; color: #1a1a1a; padding: 24px; }
+    .back { display: inline-block; margin-bottom: 20px; color: #00884a; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .back:hover { text-decoration: underline; }
+    .card { background: #fff; border-radius: 8px; box-shadow: 0 1px 6px rgba(0,0,0,0.1); padding: 28px 32px; max-width: 580px; }
+    .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .badge { background: #00884a; color: #fff; font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 6px; white-space: nowrap; }
+    h1 { font-size: 18px; color: #1a1a1a; }
+    h2 { font-size: 12px; color: #666; font-weight: 400; margin-top: 2px; }
+    dl { display: grid; grid-template-columns: 160px 1fr; row-gap: 12px; }
+    dt { font-size: 13px; color: #666; font-weight: 600; padding-top: 1px; }
+    dd { font-size: 13px; color: #1a1a1a; }
+    .tech-note { margin-top: 20px; padding: 12px 16px; background: #f0fff6; border-left: 3px solid #00884a; border-radius: 0 4px 4px 0; font-size: 12px; color: #444; }
+  </style>
+</head>
+<body>
+  <a class="back" href="../">&#8592; Back to Battery Catalog</a>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="badge">{{ battery.name }}</div>
+    </div>
+
+    <dl>
+      <dt>Platform</dt>
+      <dd>{{ battery.platform }}</dd>
+
+      <dt>Chemistry</dt>
+      <dd>{{ battery.chemistry }}</dd>
+
+      <dt>Capacity</dt>
+      <dd>{{ battery.capacity_kwh }} kWh</dd>
+
+      <dt>Voltage</dt>
+      <dd>{{ battery.voltage_v }} V</dd>
+
+      <dt>Cell Format</dt>
+      <dd>{{ battery.cells }}</dd>
+
+      <dt>Range (WLTP)</dt>
+      <dd>{{ battery.range_km }}</dd>
+
+      <dt>Cooling</dt>
+      <dd>{{ battery.cooling }}</dd>
+    </dl>
+
+    <div class="tech-note">
+      <strong>Notes:</strong> {{ battery.notes }}
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+version: "3.9"
+
+networks:
+  mfe-net:
+    driver: bridge
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - shell
+      - app1
+      - app2
+    networks:
+      - mfe-net
+
+  shell:
+    build: ./shell
+    expose:
+      - "5000"
+    networks:
+      - mfe-net
+    restart: unless-stopped
+
+  app1:
+    build: ./app1
+    expose:
+      - "5000"
+    networks:
+      - mfe-net
+    restart: unless-stopped
+
+  app2:
+    build: ./app2
+    expose:
+      - "5000"
+    networks:
+      - mfe-net
+    restart: unless-stopped
